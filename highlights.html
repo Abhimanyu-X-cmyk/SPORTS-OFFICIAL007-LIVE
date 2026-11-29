@@ -1,0 +1,384 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#080d18">
+  <meta name="description" content="Watch sports highlights on SPORTSOFFICIAL007 LIVE.">
+  <title>Sports Highlights | SPORTSOFFICIAL007 LIVE</title>
+
+  <style>
+    :root {
+      --bg: #080d18;
+      --panel: #111b2c;
+      --line: #24334a;
+      --text: #f4f7fc;
+      --muted: #9aabc2;
+      --blue: #328bff;
+      --red: #ff344d;
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      background: var(--bg);
+      color: var(--text);
+      font-family: Arial, sans-serif;
+    }
+
+    a { text-decoration: none; color: inherit; }
+
+    header {
+      padding: 17px 5%;
+      background: #0d1524;
+      border-bottom: 1px solid var(--line);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+
+    .brand {
+      font-size: 19px;
+      font-weight: 900;
+    }
+
+    .brand span { color: var(--red); }
+
+    .back {
+      color: #66b7ff;
+      font-size: 14px;
+    }
+
+    .hero {
+      padding: 48px 5%;
+      background: linear-gradient(110deg, #172b49, #101729 65%, #101d35);
+    }
+
+    .hero small {
+      color: #66b7ff;
+      letter-spacing: 2px;
+      font-weight: bold;
+    }
+
+    h1 {
+      font-size: clamp(32px, 6vw, 52px);
+      margin: 14px 0;
+    }
+
+    .hero p {
+      color: #c1cde0;
+      line-height: 1.7;
+      max-width: 600px;
+    }
+
+    main { padding: 30px 5%; }
+
+    .section-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    h2 { font-size: 22px; }
+
+    .count {
+      color: #66b7ff;
+      font-size: 13px;
+    }
+
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+      gap: 17px;
+    }
+
+    .card {
+      background: var(--panel);
+      border: 1px solid var(--line);
+      border-radius: 13px;
+      overflow: hidden;
+    }
+
+    .thumbnail {
+      width: 100%;
+      aspect-ratio: 16 / 9;
+      background: linear-gradient(135deg, #172b49, #26334b);
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      color: #66b7ff;
+      font-size: 45px;
+      overflow: hidden;
+    }
+
+    .thumbnail img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    .content { padding: 17px; }
+
+    .category {
+      color: #66b7ff;
+      font-size: 12px;
+      font-weight: bold;
+      text-transform: uppercase;
+    }
+
+    .content h3 {
+      font-size: 18px;
+      margin: 10px 0;
+    }
+
+    .description {
+      color: var(--muted);
+      font-size: 13px;
+      line-height: 1.6;
+    }
+
+    .watch {
+      display: inline-block;
+      margin-top: 12px;
+      padding: 10px 15px;
+      background: var(--blue);
+      color: white;
+      border-radius: 7px;
+      font-size: 13px;
+      font-weight: bold;
+    }
+
+    .watch:hover { opacity: .85; }
+
+    .empty {
+      border: 1px dashed #34445c;
+      border-radius: 12px;
+      padding: 30px 15px;
+      color: var(--muted);
+      text-align: center;
+      line-height: 1.7;
+      grid-column: 1 / -1;
+    }
+
+    footer {
+      padding: 25px 5%;
+      border-top: 1px solid var(--line);
+      color: var(--muted);
+      font-size: 13px;
+      line-height: 1.8;
+    }
+
+    footer a { color: #66b7ff; }
+
+    @media(max-width: 600px) {
+      header { align-items: flex-start; }
+      .hero { padding: 38px 5%; }
+      .grid { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+
+<body>
+
+<header>
+  <a class="brand" href="index.html">
+    SPORTS<span>OFFICIAL007</span> LIVE
+  </a>
+  <a class="back" href="index.html">← Back to Homepage</a>
+</header>
+
+<section class="hero">
+  <small>SPORTSOFFICIAL007 MEDIA</small>
+  <h1>🎬 SPORTS HIGHLIGHTS</h1>
+  <p>
+    Catch up on sports moments, match highlights and memorable performances.
+    Watch videos published by SPORTSOFFICIAL007.
+  </p>
+</section>
+
+<main>
+  <div class="section-head">
+    <h2>Latest Highlights</h2>
+    <span class="count" id="highlightCount">Loading...</span>
+  </div>
+
+  <div class="grid" id="highlightsGrid">
+    <div class="empty">Loading highlights...</div>
+  </div>
+</main>
+
+<footer>
+  <strong>SPORTSOFFICIAL007 LIVE</strong><br>
+  Your global destination for sports updates.<br><br>
+  <a href="index.html">Homepage</a><br>
+  <a href="https://youtube.com/@sports-official007?si=OjTigZzCNdsHtiyg"
+     target="_blank" rel="noopener noreferrer">
+    YouTube Channel
+  </a><br>
+  © 2026 SPORTSOFFICIAL007 LIVE. All rights reserved.
+</footer>
+
+<script>
+const CONTENT_URL = "./data/site-content.json";
+
+function safeUrl(value) {
+  try {
+    const url = new URL(value);
+
+    if (url.protocol === "https:" || url.protocol === "http:") {
+      return url.href;
+    }
+  } catch (error) {}
+
+  return null;
+}
+
+function createElement(tag, className, text) {
+  const element = document.createElement(tag);
+
+  if (className) element.className = className;
+  if (text !== undefined) element.textContent = text;
+
+  return element;
+}
+
+function renderHighlights(items) {
+  const grid = document.getElementById("highlightsGrid");
+  const count = document.getElementById("highlightCount");
+
+  grid.replaceChildren();
+
+  if (!Array.isArray(items) || items.length === 0) {
+    count.textContent = "0 videos";
+
+    grid.appendChild(
+      createElement(
+        "div",
+        "empty",
+        "No highlights have been published yet. Please check back soon!"
+      )
+    );
+
+    return;
+  }
+
+  count.textContent = items.length + (items.length === 1 ? " video" : " videos");
+
+  items.forEach(item => {
+    const card = createElement("article", "card");
+    const thumbnail = createElement("div", "thumbnail");
+
+    const imageUrl = safeUrl(item.thumbnail || item.image);
+
+    if (imageUrl) {
+      const image = document.createElement("img");
+      image.src = imageUrl;
+      image.alt = item.title || "Sports highlight";
+      image.loading = "lazy";
+
+      image.onerror = () => {
+        thumbnail.replaceChildren();
+        thumbnail.textContent = "▶";
+      };
+
+      thumbnail.appendChild(image);
+    } else {
+      thumbnail.textContent = "▶";
+    }
+
+    const content = createElement("div", "content");
+
+    content.appendChild(
+      createElement(
+        "div",
+        "category",
+        item.sport || item.category || "Sports"
+      )
+    );
+
+    content.appendChild(
+      createElement(
+        "h3",
+        "",
+        item.title || "Sports Highlight"
+      )
+    );
+
+    const description = item.description || item.detail || "";
+
+    if (description) {
+      content.appendChild(
+        createElement("p", "description", description)
+      );
+    }
+
+    if (item.date) {
+      content.appendChild(
+        createElement("p", "description", item.date)
+      );
+    }
+
+    const videoUrl = safeUrl(item.url);
+
+    if (videoUrl) {
+      const watch = createElement(
+        "a",
+        "watch",
+        "▶ Watch Highlight"
+      );
+
+      watch.href = videoUrl;
+      watch.target = "_blank";
+      watch.rel = "noopener noreferrer";
+
+      content.appendChild(watch);
+    }
+
+    card.appendChild(thumbnail);
+    card.appendChild(content);
+    grid.appendChild(card);
+  });
+}
+
+async function loadHighlights() {
+  const grid = document.getElementById("highlightsGrid");
+
+  try {
+    const response = await fetch(CONTENT_URL, {
+      cache: "no-store"
+    });
+
+    if (!response.ok) {
+      throw new Error("Unable to load website data.");
+    }
+
+    const data = await response.json();
+
+    renderHighlights(data.highlights || []);
+
+  } catch (error) {
+    console.error(error);
+
+    document.getElementById("highlightCount").textContent = "";
+
+    grid.replaceChildren(
+      createElement(
+        "div",
+        "empty",
+        "Unable to load highlights right now. Please try again later."
+      )
+    );
+  }
+}
+
+loadHighlights();
+</script>
+
+</body>
+</html>
