@@ -1,0 +1,391 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#080d18">
+<meta name="description" content="Watch sports videos, highlights and exclusive content on SPORTSOFFICIAL007 LIVE.">
+<title>Videos | SPORTSOFFICIAL007 LIVE</title>
+
+<style>
+:root {
+  --bg: #070b14;
+  --panel: #101827;
+  --panel2: #162238;
+  --blue: #168cff;
+  --cyan: #00d9ff;
+  --text: #f4f7ff;
+  --muted: #9ba9bd;
+  --border: rgba(255,255,255,.09);
+}
+* { box-sizing: border-box; }
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--text);
+  font-family: Arial, Helvetica, sans-serif;
+}
+header {
+  background: #0b1322;
+  border-bottom: 1px solid var(--border);
+  padding: 16px 5%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 15px;
+  flex-wrap: wrap;
+}
+.brand {
+  font-size: 20px;
+  font-weight: 900;
+  letter-spacing: .5px;
+}
+.brand span { color: var(--cyan); }
+nav { display: flex; gap: 18px; flex-wrap: wrap; }
+nav a {
+  color: #cbd7e8;
+  text-decoration: none;
+  font-size: 14px;
+}
+nav a:hover { color: var(--cyan); }
+
+.hero {
+  padding: 55px 5% 45px;
+  background:
+    radial-gradient(ellipse at 80% 20%, rgba(0,140,255,.22), transparent 55%),
+    linear-gradient(120deg,#101c31,#080d18);
+}
+.eyebrow {
+  color: var(--cyan);
+  font-size: 12px;
+  font-weight: bold;
+  letter-spacing: 2px;
+}
+.hero h1 {
+  font-size: clamp(32px,6vw,55px);
+  margin: 13px 0;
+}
+.hero h1 span { color: var(--cyan); }
+.hero p {
+  color: var(--muted);
+  max-width: 600px;
+  line-height: 1.7;
+}
+.hero-tag {
+  display: inline-block;
+  margin-top: 14px;
+  background: rgba(0,217,255,.1);
+  color: var(--cyan);
+  border: 1px solid rgba(0,217,255,.25);
+  padding: 9px 14px;
+  border-radius: 30px;
+  font-size: 12px;
+}
+
+main { padding: 30px 5% 60px; }
+.section-heading {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 15px;
+  flex-wrap: wrap;
+  margin-bottom: 20px;
+}
+.section-heading h2 { margin: 0; font-size: 22px; }
+.section-heading p { color: var(--muted); font-size: 13px; }
+
+.search-wrap { margin: 25px 0; }
+.search-wrap input {
+  width: 100%;
+  max-width: 500px;
+  padding: 14px 17px;
+  border: 1px solid var(--border);
+  background: var(--panel);
+  color: white;
+  border-radius: 9px;
+  font-size: 14px;
+  outline: none;
+}
+.search-wrap input:focus { border-color: var(--blue); }
+
+.categories {
+  display: flex;
+  gap: 9px;
+  flex-wrap: wrap;
+  margin-bottom: 30px;
+}
+.category {
+  border: 1px solid var(--border);
+  background: var(--panel);
+  color: #cbd7e8;
+  padding: 9px 15px;
+  border-radius: 30px;
+  cursor: pointer;
+  font-size: 13px;
+}
+.category.active, .category:hover {
+  background: var(--blue);
+  color: white;
+  border-color: var(--blue);
+}
+
+.video-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill,minmax(230px,1fr));
+  gap: 20px;
+}
+.video-card {
+  background: var(--panel);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  overflow: hidden;
+  transition: .2s;
+}
+.video-card:hover {
+  transform: translateY(-4px);
+  border-color: rgba(0,217,255,.4);
+}
+.thumbnail {
+  height: 155px;
+  background: linear-gradient(135deg,#142a48,#07101f);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  position: relative;
+  overflow: hidden;
+}
+.thumbnail img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+.play-icon {
+  position: absolute;
+  width: 48px;
+  height: 48px;
+  border-radius: 50%;
+  background: rgba(0,140,255,.9);
+  display: grid;
+  place-items: center;
+  font-size: 20px;
+  color: white;
+}
+.duration {
+  position: absolute;
+  bottom: 9px;
+  right: 9px;
+  background: rgba(0,0,0,.8);
+  padding: 4px 7px;
+  border-radius: 4px;
+  font-size: 11px;
+}
+.video-info { padding: 15px; }
+.video-info h3 {
+  font-size: 16px;
+  margin: 0 0 9px;
+  line-height: 1.4;
+}
+.video-info p {
+  font-size: 12px;
+  color: var(--muted);
+  line-height: 1.5;
+  margin: 0 0 13px;
+}
+.watch-btn {
+  display: inline-block;
+  text-decoration: none;
+  color: white;
+  background: #0879ed;
+  padding: 9px 14px;
+  border-radius: 6px;
+  font-size: 12px;
+  font-weight: bold;
+}
+.watch-btn:hover { background: #009dff; }
+
+.empty {
+  display: none;
+  color: var(--muted);
+  padding: 35px 10px;
+  text-align: center;
+  border: 1px dashed var(--border);
+  border-radius: 10px;
+}
+footer {
+  border-top: 1px solid var(--border);
+  padding: 25px 5%;
+  text-align: center;
+  color: var(--muted);
+  font-size: 12px;
+}
+footer strong { color: var(--cyan); }
+
+@media(max-width:600px) {
+  header { padding: 14px 5%; }
+  .brand { font-size: 17px; }
+  nav { gap: 13px; }
+  nav a { font-size: 12px; }
+  .hero { padding: 40px 5%; }
+  main { padding-top: 25px; }
+  .video-grid { grid-template-columns: repeat(2,minmax(0,1fr)); gap: 12px; }
+  .thumbnail { height: 115px; }
+  .video-info { padding: 11px; }
+  .video-info h3 { font-size: 13px; }
+  .video-info p { font-size: 11px; }
+}
+@media(max-width:360px) {
+  .video-grid { grid-template-columns: 1fr; }
+}
+</style>
+</head>
+
+<body>
+
+<header>
+  <div class="brand">SPORTS<span>OFFICIAL007</span></div>
+  <nav>
+    <a href="index.html">Home</a>
+    <a href="highlights.html">Highlights</a>
+    <a href="videos.html">Videos</a>
+  </nav>
+</header>
+
+<section class="hero">
+  <div class="eyebrow">SPORTS VIDEO CENTRE</div>
+  <h1>WATCH <span>VIDEOS</span></h1>
+  <p>
+    Explore sports videos, match highlights, special moments
+    and exclusive content — all in one place.
+  </p>
+  <div class="hero-tag">▶ YOUR SPORTS. YOUR MOMENTS.</div>
+</section>
+
+<main>
+  <div class="section-heading">
+    <h2>Explore Videos</h2>
+    <p id="videoCount">0 videos</p>
+  </div>
+
+  <div class="search-wrap">
+    <input
+      type="search"
+      id="searchInput"
+      placeholder="Search videos..."
+      autocomplete="off"
+    >
+  </div>
+
+  <div class="categories">
+    <button class="category active" data-category="All">All</button>
+    <button class="category" data-category="Cricket">Cricket</button>
+    <button class="category" data-category="Football">Football</button>
+    <button class="category" data-category="Other">Other Sports</button>
+  </div>
+
+  <div class="video-grid" id="videoGrid"></div>
+
+  <div class="empty" id="emptyMessage">
+    No videos found. Check back later!
+  </div>
+</main>
+
+<footer>
+  © <span id="year"></span> <strong>SPORTSOFFICIAL007 LIVE</strong>
+  <br><br>
+  All rights reserved.
+</footer>
+
+<script>
+const videos = [
+  // Videos will be added here in a future update.
+  // Only add videos you own or are authorised to distribute.
+];
+
+const grid = document.getElementById("videoGrid");
+const searchInput = document.getElementById("searchInput");
+const count = document.getElementById("videoCount");
+const empty = document.getElementById("emptyMessage");
+
+let selectedCategory = "All";
+
+function renderVideos() {
+  const search = searchInput.value.toLowerCase().trim();
+
+  const filtered = videos.filter(video => {
+    const matchesCategory =
+      selectedCategory === "All" ||
+      video.category === selectedCategory;
+
+    const matchesSearch =
+      (video.title || "").toLowerCase().includes(search) ||
+      (video.description || "").toLowerCase().includes(search);
+
+    return matchesCategory && matchesSearch;
+  });
+
+  grid.innerHTML = filtered.map(video => `
+    <article class="video-card">
+      <div class="thumbnail">
+        ${video.thumbnail
+          ? `<img src="${escapeHTML(video.thumbnail)}" alt="">`
+          : `<div class="play-icon">▶</div>`
+        }
+        ${video.thumbnail ? `<div class="play-icon">▶</div>` : ""}
+        <span class="duration">${escapeHTML(video.duration || "")}</span>
+      </div>
+      <div class="video-info">
+        <h3>${escapeHTML(video.title || "Untitled video")}</h3>
+        <p>${escapeHTML(video.description || "")}</p>
+        <a class="watch-btn"
+           href="${safeVideoURL(video.url)}"
+           target="_blank"
+           rel="noopener noreferrer">▶ Watch Video</a>
+      </div>
+    </article>
+  `).join("");
+
+  count.textContent = `${filtered.length} videos`;
+  empty.style.display = filtered.length ? "none" : "block";
+}
+
+function escapeHTML(value) {
+  return String(value).replace(/[&<>"']/g, char => ({
+    "&": "&amp;",
+    "<": "&lt;",
+    ">": "&gt;",
+    '"': "&quot;",
+    "'": "&#39;"
+  })[char]);
+}
+
+function safeVideoURL(value) {
+  try {
+    const url = new URL(value, location.href);
+    if (url.protocol === "https:" || url.protocol === "http:") {
+      return escapeHTML(url.href);
+    }
+  } catch {}
+  return "#";
+}
+
+document.querySelectorAll(".category").forEach(button => {
+  button.addEventListener("click", () => {
+    document.querySelector(".category.active")
+      ?.classList.remove("active");
+    button.classList.add("active");
+    selectedCategory = button.dataset.category;
+    renderVideos();
+  });
+});
+
+searchInput.addEventListener("input", renderVideos);
+
+document.getElementById("year").textContent =
+  new Date().getFullYear();
+
+renderVideos();
+</script>
+
+</body>
+</html>
