@@ -1,288 +1,76 @@
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="theme-color" content="#080d18">
-<title>SPORTSOFFICIAL007 LIVE | Admin Control Centre</title>
+<title>SPORTSOFFICIAL007 | Live Match Admin</title>
 
 <style>
-:root{
-  --bg:#080d18;
-  --panel:#101a2b;
-  --panel2:#142138;
-  --border:#263752;
-  --text:#f4f7ff;
-  --muted:#9aabc4;
-  --blue:#168cff;
-  --cyan:#00d5ff;
-  --green:#20c997;
-  --red:#ff5c70;
-  --gold:#ffc857;
-}
 *{box-sizing:border-box}
 body{
-  margin:0;
-  background:var(--bg);
-  color:var(--text);
-  font-family:Arial,Helvetica,sans-serif;
+  margin:0;background:#080d18;color:#f4f7ff;
+  font-family:Arial,sans-serif
 }
-button,input,select,textarea{font:inherit}
-button{cursor:pointer}
 header{
-  padding:17px 20px;
-  background:#0c1525;
-  border-bottom:1px solid var(--border);
-  display:flex;
-  justify-content:space-between;
-  align-items:center;
-  gap:12px;
-  flex-wrap:wrap;
+  padding:18px;background:#101a2b;
+  border-bottom:1px solid #263752;
+  display:flex;justify-content:space-between;
+  align-items:center;gap:10px;flex-wrap:wrap
 }
-.brand{
-  font-size:19px;
-  font-weight:900;
-  letter-spacing:.5px;
+header h2{margin:0;font-size:19px}
+header span{color:#00d5ff}
+main{width:min(900px,94%);margin:25px auto}
+.panel{
+  background:#101a2b;border:1px solid #263752;
+  border-radius:14px;padding:18px;margin-bottom:18px
 }
-.brand span{color:var(--cyan)}
-.header-right{
-  display:flex;
-  gap:9px;
-  align-items:center;
-}
-.container{
-  width:min(1200px,94%);
-  margin:24px auto;
-}
-.hero{
-  padding:25px;
-  border:1px solid var(--border);
-  border-radius:18px;
-  background:linear-gradient(130deg,#102442,#101a2b 65%);
-  margin-bottom:20px;
-}
-.hero h1{margin:0 0 8px;font-size:25px}
-.hero p{margin:0;color:var(--muted);line-height:1.5}
-.layout{
-  display:grid;
-  grid-template-columns:235px 1fr;
-  gap:18px;
-  align-items:start;
-}
-.sidebar,.main-panel{
-  background:var(--panel);
-  border:1px solid var(--border);
-  border-radius:16px;
-}
-.sidebar{padding:12px;position:sticky;top:12px}
-.nav-title{
-  color:var(--muted);
-  font-size:11px;
-  font-weight:bold;
-  letter-spacing:1.3px;
-  padding:12px 10px 7px;
-}
-.nav-btn{
-  display:block;
-  width:100%;
-  padding:12px;
-  margin:4px 0;
-  border:0;
-  border-radius:9px;
-  background:transparent;
-  color:var(--text);
-  text-align:left;
-}
-.nav-btn:hover,.nav-btn.active{
-  background:#17365c;
-  color:#fff;
-}
-.main-panel{padding:20px;min-width:0}
-.page{display:none}
-.page.active{display:block}
-.page-heading{
-  display:flex;
-  justify-content:space-between;
-  align-items:center;
-  gap:12px;
-  flex-wrap:wrap;
-  margin-bottom:18px;
-}
-.page-heading h2{margin:0;font-size:22px}
-.muted{color:var(--muted)}
-.small{font-size:12px}
-.btn{
-  border:0;
-  padding:11px 15px;
-  border-radius:9px;
-  font-weight:bold;
-  color:white;
-  background:#263752;
-}
-.btn-primary{background:var(--blue)}
-.btn-success{background:#087f5b}
-.btn-danger{background:#a83248}
-.btn-warning{background:#916314}
-.btn:hover{filter:brightness(1.12)}
-.btn:disabled{opacity:.5;cursor:not-allowed}
-.btn-row{display:flex;gap:8px;flex-wrap:wrap}
-.stats{
-  display:grid;
-  grid-template-columns:repeat(4,1fr);
-  gap:12px;
-  margin-bottom:20px;
-}
-.stat{
-  padding:17px;
-  background:var(--panel2);
-  border:1px solid var(--border);
-  border-radius:12px;
-}
-.stat strong{display:block;font-size:25px;margin-bottom:5px}
-.stat span{color:var(--muted);font-size:12px}
-.module-grid{
-  display:grid;
-  grid-template-columns:repeat(2,minmax(0,1fr));
-  gap:12px;
-}
-.module-card{
-  background:var(--panel2);
-  border:1px solid var(--border);
-  padding:16px;
-  border-radius:12px;
-}
-.module-card h3{margin:0 0 7px}
-.module-card p{color:var(--muted);font-size:13px;line-height:1.5}
-.form-grid{
-  display:grid;
-  grid-template-columns:repeat(2,minmax(0,1fr));
-  gap:14px;
-}
-.field{margin-bottom:14px;min-width:0}
-.field.full{grid-column:1/-1}
+h2,h3{margin-top:0}
 label{
-  display:block;
-  margin-bottom:7px;
-  font-size:13px;
-  font-weight:bold;
-  color:#dce8fa;
+  display:block;font-size:13px;font-weight:bold;
+  margin:13px 0 7px
 }
 input,select,textarea{
-  width:100%;
-  padding:12px;
-  color:var(--text);
-  background:#091321;
-  border:1px solid var(--border);
-  border-radius:9px;
-  outline:none;
+  width:100%;padding:12px;border-radius:8px;
+  background:#091321;color:white;
+  border:1px solid #34445e;outline:none
 }
-input:focus,select:focus,textarea:focus{border-color:var(--cyan)}
-textarea{min-height:110px;resize:vertical}
-.help{font-size:11px;color:var(--muted);margin-top:6px;line-height:1.5}
+input:focus,select:focus{border-color:#00d5ff}
+button{
+  padding:11px 15px;border:0;border-radius:8px;
+  color:white;background:#263752;font-weight:bold;
+  cursor:pointer
+}
+.primary{background:#168cff}
+.success{background:#087f5b}
+.danger{background:#a83248}
+.buttons{display:flex;gap:8px;flex-wrap:wrap;margin-top:15px}
 .status{
-  display:none;
-  padding:12px;
-  margin:12px 0;
-  border-radius:9px;
-  font-size:13px;
-  line-height:1.5;
+  display:none;padding:12px;border-radius:8px;
+  margin-top:12px;font-size:13px;overflow-wrap:anywhere
 }
-.status.success{display:block;background:#103b32;color:#8ff0d0}
-.status.error{display:block;background:#421d29;color:#ffabb7}
 .status.info{display:block;background:#142f4c;color:#a9d9ff}
-.table-wrap{overflow-x:auto}
-table{width:100%;border-collapse:collapse;min-width:550px}
-th,td{
-  padding:12px 10px;
-  border-bottom:1px solid var(--border);
-  text-align:left;
-  font-size:13px;
+.status.good{display:block;background:#103b32;color:#8ff0d0}
+.status.bad{display:block;background:#421d29;color:#ffabb7}
+.match{
+  background:#142138;border:1px solid #34445e;
+  border-radius:10px;padding:15px;margin:12px 0
 }
-th{color:var(--muted);font-size:11px;text-transform:uppercase}
-.empty{
-  padding:25px;
-  border:1px dashed var(--border);
-  border-radius:12px;
-  color:var(--muted);
-  text-align:center;
-}
-.video-list{
-  display:grid;
-  grid-template-columns:repeat(2,minmax(0,1fr));
-  gap:13px;
-}
-.video-card{
-  background:var(--panel2);
-  border:1px solid var(--border);
-  border-radius:12px;
-  overflow:hidden;
-}
-.video-card img{
-  width:100%;
-  height:155px;
-  object-fit:cover;
-  background:#07101d;
-}
-.video-card-body{padding:14px}
-.video-card h3{margin:0 0 7px;font-size:16px}
-.video-card p{font-size:12px;color:var(--muted);line-height:1.5}
+.match h3{margin:0 0 8px}
+.match p{color:#aabbd2;font-size:13px;line-height:1.5}
 .tag{
-  display:inline-block;
-  padding:5px 8px;
-  border-radius:6px;
-  background:#17365c;
-  color:#b9e3ff;
-  font-size:11px;
-  margin:0 5px 7px 0;
+  display:inline-block;background:#17365c;
+  color:#b9e3ff;padding:5px 8px;
+  border-radius:5px;font-size:11px;margin:3px
 }
-.tag.draft{background:#493819;color:#ffe0a1}
-.media-grid{
-  display:grid;
-  grid-template-columns:repeat(3,minmax(0,1fr));
-  gap:10px;
-}
-.media-item{
-  background:var(--panel2);
-  border:1px solid var(--border);
-  border-radius:10px;
-  overflow:hidden;
-}
-.media-item img{
-  width:100%;
-  height:120px;
-  object-fit:cover;
-}
-.media-item p{
-  padding:8px;
-  margin:0;
-  font-size:11px;
-  color:var(--muted);
-  overflow-wrap:anywhere;
-}
-.preview{
-  display:none;
-  width:100%;
-  max-height:200px;
-  object-fit:contain;
-  border:1px solid var(--border);
-  border-radius:10px;
-  margin-top:10px;
-  background:#07101d;
-}
-hr{border:0;border-top:1px solid var(--border);margin:20px 0}
-@media(max-width:800px){
-  .layout{grid-template-columns:1fr}
-  .sidebar{position:static;display:grid;grid-template-columns:repeat(2,1fr)}
-  .nav-title{grid-column:1/-1}
-  .stats{grid-template-columns:repeat(2,1fr)}
-}
-@media(max-width:520px){
-  .container{width:94%;margin:14px auto}
-  .main-panel{padding:14px}
-  .form-grid,.module-grid,.video-list{grid-template-columns:1fr}
-  .media-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
-  .hero{padding:18px}
-  .hero h1{font-size:21px}
+.live{background:#642333;color:#ffb5c0}
+.upcoming{background:#59451d;color:#ffe0a1}
+.completed{background:#174638;color:#a4f2d5}
+small{color:#9aabc4}
+@media(max-width:500px){
+  header{align-items:flex-start}
+  .panel{padding:14px}
 }
 </style>
 </head>
@@ -290,930 +78,318 @@ hr{border:0;border-top:1px solid var(--border);margin:20px 0}
 <body>
 
 <header>
-  <div class="brand">SPORTS<span>OFFICIAL007</span> ADMIN</div>
-  <div class="header-right">
-    <button class="btn" onclick="loadWebsite()">↻ Refresh</button>
-    <button class="btn btn-primary" onclick="publishWebsite()">Publish Website</button>
-  </div>
+  <h2>SPORTS<span>OFFICIAL007</span> ADMIN</h2>
+  <button class="primary" onclick="publishWebsite()">Publish Website</button>
 </header>
 
-<div class="container">
+<main>
 
-  <section class="hero">
-    <h1>Admin Control Centre</h1>
-    <p>Manage sports content, videos, media and website updates from one place.</p>
+  <section class="panel">
+    <h2>Live Match Manager</h2>
+    <p><small>Add and manage your authorised live match streams.</small></p>
+
+    <input type="hidden" id="matchId">
+
+    <label>Match Title *</label>
+    <input id="matchTitle" placeholder="India vs New Zealand">
+
+    <label>Team 1 *</label>
+    <input id="team1" placeholder="India">
+
+    <label>Team 2 *</label>
+    <input id="team2" placeholder="New Zealand">
+
+    <label>Tournament</label>
+    <input id="tournament" placeholder="Test Series 2026">
+
+    <label>Match Date & Time</label>
+    <input id="matchDate" type="datetime-local">
+
+    <label>Authorised Live Stream URL *</label>
+    <input id="streamUrl" type="url"
+      placeholder="https://example.com/your-live-stream">
+
+    <small>
+      Use a stream you own or have permission to distribute.
+      A normal webpage URL may not work in an embedded video player.
+    </small>
+
+    <label>Match Status</label>
+    <select id="matchStatus">
+      <option value="upcoming">UPCOMING</option>
+      <option value="live">LIVE</option>
+      <option value="completed">COMPLETED</option>
+    </select>
+
+    <div class="buttons">
+      <button class="primary" onclick="saveMatch()">Save Match</button>
+      <button onclick="clearForm()">Clear Form</button>
+    </div>
+
+    <div id="formMessage" class="status"></div>
   </section>
 
-  <div id="globalStatus" class="status"></div>
+  <section class="panel">
+    <h2>Match List</h2>
+    <div id="matchList">Loading matches...</div>
+  </section>
 
-  <div class="layout">
+  <section class="panel">
+    <h2>Website Publishing</h2>
+    <p><small>Save your changes and publish them to the main website.</small></p>
+    <div class="buttons">
+      <button onclick="loadWebsite()">Reload Website Data</button>
+      <button class="success" onclick="publishWebsite()">Publish Changes</button>
+    </div>
+    <div id="globalMessage" class="status"></div>
+  </section>
 
-    <aside class="sidebar">
-      <div class="nav-title">MAIN MENU</div>
-      <button class="nav-btn active" data-page="dashboard" onclick="openPage('dashboard')">▦ Dashboard</button>
-      <button class="nav-btn" data-page="videos" onclick="openPage('videos')">▶ Video Manager</button>
-      <button class="nav-btn" data-page="media" onclick="openPage('media')">▧ Media Library</button>
-
-      <div class="nav-title">SPORTS CONTENT</div>
-      <div id="moduleNav"></div>
-
-      <div class="nav-title">TOOLS</div>
-      <button class="nav-btn" data-page="json" onclick="openPage('json')">{} JSON Editor</button>
-    </aside>
-
-    <main class="main-panel">
-
-      <!-- DASHBOARD -->
-      <section class="page active" id="page-dashboard">
-        <div class="page-heading">
-          <h2>Dashboard</h2>
-          <span class="muted small">Website overview</span>
-        </div>
-
-        <div class="stats">
-          <div class="stat"><strong id="statMatches">0</strong><span>Matches</span></div>
-          <div class="stat"><strong id="statVideos">0</strong><span>Videos</span></div>
-          <div class="stat"><strong id="statMedia">0</strong><span>Media items</span></div>
-          <div class="stat"><strong id="statModules">0</strong><span>Content modules</span></div>
-        </div>
-
-        <h3>Manage your website</h3>
-        <div class="module-grid" id="dashboardModules"></div>
-
-        <hr>
-        <div class="btn-row">
-          <button class="btn btn-primary" onclick="loadWebsite()">Reload Website Data</button>
-          <button class="btn btn-success" onclick="publishWebsite()">Publish Changes</button>
-        </div>
-      </section>
-
-      <!-- DYNAMIC SPORTS MODULE -->
-      <section class="page" id="page-module">
-        <div class="page-heading">
-          <h2 id="moduleTitle">Manage Content</h2>
-          <button class="btn btn-primary" onclick="saveModule()">Save Module</button>
-        </div>
-        <p class="muted small" id="moduleDescription"></p>
-        <div class="field">
-          <label>Module JSON Data</label>
-          <textarea id="moduleEditor" spellcheck="false" style="min-height:360px;font-family:monospace"></textarea>
-          <div class="help">Edit only the selected module. Keep the JSON format valid.</div>
-        </div>
-        <div class="btn-row">
-          <button class="btn btn-primary" onclick="saveModule()">Save Changes</button>
-          <button class="btn" onclick="resetModule()">Reset Editor</button>
-        </div>
-        <div id="moduleStatus" class="status"></div>
-      </section>
-
-      <!-- VIDEO MANAGER -->
-      <section class="page" id="page-videos">
-        <div class="page-heading">
-          <h2>Video Manager</h2>
-          <span class="muted small">Manage your video posts</span>
-        </div>
-
-        <div class="module-card" style="margin-bottom:18px">
-          <h3 id="videoFormTitle">Add New Video</h3>
-          <p>Use this form for highlights, full matches you are authorised to publish, interviews, analysis, or other video content.</p>
-
-          <input type="hidden" id="videoId">
-
-          <div class="form-grid">
-            <div class="field">
-              <label for="videoTitle">Video Title *</label>
-              <input id="videoTitle" placeholder="Example: India Match Highlights">
-            </div>
-
-            <div class="field">
-              <label for="videoType">Content Type *</label>
-              <input id="videoType" placeholder="Example: Highlights, Full Match, Interview">
-            </div>
-
-            <div class="field full">
-              <label for="videoDescription">Description</label>
-              <textarea id="videoDescription" placeholder="Write a short description..."></textarea>
-            </div>
-
-            <div class="field full">
-              <label for="videoThumbnail">Thumbnail Image URL</label>
-              <input id="videoThumbnail" type="url" placeholder="https://example.com/thumbnail.jpg">
-              <div class="help">Use an image URL that you have permission to use.</div>
-            </div>
-
-            <div class="field full">
-              <label for="videoUrl">Video URL *</label>
-              <input id="videoUrl" type="url" placeholder="https://example.com/video.mp4">
-              <div class="help">For direct playback, this must be a playable video URL. Ordinary webpage links may not play in the video player.</div>
-            </div>
-
-            <div class="field">
-              <label for="videoButtonText">Button Label</label>
-              <input id="videoButtonText" placeholder="Example: Watch Highlights">
-            </div>
-
-            <div class="field">
-              <label for="videoDuration">Duration (optional)</label>
-              <input id="videoDuration" placeholder="Example: 08:35">
-            </div>
-
-            <div class="field">
-              <label for="videoStatus">Publication Status</label>
-              <select id="videoStatus">
-                <option value="published">Published</option>
-                <option value="draft">Draft</option>
-              </select>
-            </div>
-          </div>
-
-          <div class="btn-row">
-            <button class="btn btn-primary" onclick="saveVideo()">Save Video</button>
-            <button class="btn" onclick="clearVideoForm()">Clear Form</button>
-          </div>
-          <div id="videoFormStatus" class="status"></div>
-        </div>
-
-        <div class="page-heading">
-          <h2>Your Videos</h2>
-          <span class="muted small" id="videoCount">0 videos</span>
-        </div>
-        <div id="videoList" class="video-list"></div>
-      </section>
-
-      <!-- MEDIA LIBRARY -->
-      <section class="page" id="page-media">
-        <div class="page-heading">
-          <h2>Media Library</h2>
-          <span class="muted small">Upload and manage images</span>
-        </div>
-
-        <div class="module-card">
-          <h3>Upload Image</h3>
-          <p>Choose an image from your device and upload it to the website media folder.</p>
-
-          <div class="field">
-            <label for="imageFile">Choose Image</label>
-            <input id="imageFile" type="file" accept="image/png,image/jpeg,image/webp">
-            <div class="help">Supported formats: JPG, PNG and WebP. Maximum size: 2.5 MB.</div>
-          </div>
-
-          <img id="imagePreview" class="preview" alt="Selected image preview">
-
-          <div class="btn-row">
-            <button class="btn btn-primary" onclick="uploadImage()">Upload Image</button>
-            <button class="btn" onclick="clearImageSelection()">Clear</button>
-          </div>
-          <div id="uploadStatus" class="status"></div>
-        </div>
-
-        <hr>
-
-        <div class="page-heading">
-          <h2>Uploaded Images</h2>
-          <button class="btn" onclick="renderGallery()">Refresh Gallery</button>
-        </div>
-        <div id="mediaGallery" class="media-grid"></div>
-      </section>
-
-      <!-- JSON EDITOR -->
-      <section class="page" id="page-json">
-        <div class="page-heading">
-          <h2>Website JSON Editor</h2>
-        </div>
-        <p class="muted small">Advanced editor for the complete website data file. Be careful when editing this section.</p>
-
-        <div class="field">
-          <label for="jsonEditor">Complete site-content.json</label>
-          <textarea id="jsonEditor" spellcheck="false" style="min-height:420px;font-family:monospace"></textarea>
-        </div>
-
-        <div class="btn-row">
-          <button class="btn btn-primary" onclick="saveJSONEditor()">Apply JSON Changes</button>
-          <button class="btn" onclick="resetJSONEditor()">Reload Current Data</button>
-        </div>
-        <div id="jsonStatus" class="status"></div>
-      </section>
-
-    </main>
-  </div>
-</div>
+</main>
 
 <script>
-const API_PUBLISH = "./api/publish";
-const API_UPLOAD = "./api/upload";
+const DATA_URL = "./data/site-content.json";
+const PUBLISH_URL = "./api/publish";
 
 let siteData = {};
-let currentModule = "";
-let selectedFile = null;
-let previewURL = "";
+let matches = [];
 
-const moduleConfig = {
-  matches: {
-    title: "Matches",
-    description: "Manage live and upcoming match information."
-  },
-  fixtures: {
-    title: "Fixtures",
-    description: "Manage upcoming sports fixtures."
-  },
-  results: {
-    title: "Results",
-    description: "Manage completed match results."
-  },
-  highlights: {
-    title: "Highlights",
-    description: "Manage your existing highlights data."
-  }
-};
-
-const defaults = () => {
-  if (!siteData || typeof siteData !== "object") siteData = {};
-
-  Object.keys(moduleConfig).forEach(key => {
-    if (!Array.isArray(siteData[key])) siteData[key] = [];
-  });
-
-  if (!Array.isArray(siteData.videos)) siteData.videos = [];
-  if (!Array.isArray(siteData.media)) siteData.media = [];
-
-  return siteData;
-};
-
-function showStatus(elementId, message, type = "info") {
-  const element = document.getElementById(elementId);
-  if (!element) return;
-
-  element.className = "status " + type;
-  element.textContent = message;
+function message(id,text,type="info"){
+  const el=document.getElementById(id);
+  el.className="status "+type;
+  el.textContent=text;
 }
 
-function openPage(page) {
-  document.querySelectorAll(".page").forEach(el => {
-    el.classList.remove("active");
-  });
-
-  document.querySelectorAll(".nav-btn").forEach(el => {
-    el.classList.remove("active");
-  });
-
-  if (page === "module") {
-    document.getElementById("page-module").classList.add("active");
-  } else {
-    const target = document.getElementById("page-" + page);
-    if (target) target.classList.add("active");
-  }
-
-  const activeButton = document.querySelector(
-    `.nav-btn[data-page="${page}"]`
-  );
-  if (activeButton) activeButton.classList.add("active");
-
-  if (page === "videos") renderVideos();
-  if (page === "media") renderGallery();
+function makeId(){
+  return "match-"+Date.now()+"-"+
+    Math.random().toString(36).slice(2,7);
 }
 
-function buildModuleCards() {
-  const nav = document.getElementById("moduleNav");
-  const dashboard = document.getElementById("dashboardModules");
+async function loadWebsite(){
+  message("globalMessage","Loading website data...");
 
-  nav.innerHTML = "";
-  dashboard.innerHTML = "";
-
-  Object.entries(moduleConfig).forEach(([key, config]) => {
-    const button = document.createElement("button");
-    button.className = "nav-btn";
-    button.textContent = "▸ " + config.title;
-    button.dataset.page = "module";
-    button.onclick = () => openModule(key);
-    nav.appendChild(button);
-
-    const card = document.createElement("div");
-    card.className = "module-card";
-
-    const heading = document.createElement("h3");
-    heading.textContent = config.title;
-
-    const description = document.createElement("p");
-    description.textContent = config.description;
-
-    const action = document.createElement("button");
-    action.className = "btn btn-primary";
-    action.textContent = "Manage " + config.title;
-    action.onclick = () => openModule(key);
-
-    card.append(heading, description, action);
-    dashboard.appendChild(card);
-  });
-
-  const videoCard = document.createElement("div");
-  videoCard.className = "module-card";
-  videoCard.innerHTML = `
-    <h3>Video Manager</h3>
-    <p>Add and manage your video posts with custom categories and button labels.</p>
-    <button class="btn btn-primary" onclick="openPage('videos')">Manage Videos</button>
-  `;
-  dashboard.appendChild(videoCard);
-
-  const mediaCard = document.createElement("div");
-  mediaCard.className = "module-card";
-  mediaCard.innerHTML = `
-    <h3>Media Library</h3>
-    <p>Upload and manage images for your website.</p>
-    <button class="btn btn-primary" onclick="openPage('media')">Manage Media</button>
-  `;
-  dashboard.appendChild(mediaCard);
-}
-
-function updateDashboard() {
-  document.getElementById("statMatches").textContent =
-    (siteData.matches || []).length;
-
-  document.getElementById("statVideos").textContent =
-    (siteData.videos || []).length;
-
-  document.getElementById("statMedia").textContent =
-    (siteData.media || []).length;
-
-  document.getElementById("statModules").textContent =
-    Object.keys(moduleConfig).length;
-}
-
-function openModule(key) {
-  if (!moduleConfig[key]) return;
-
-  currentModule = key;
-  openPage("module");
-
-  document.getElementById("moduleTitle").textContent =
-    moduleConfig[key].title;
-
-  document.getElementById("moduleDescription").textContent =
-    moduleConfig[key].description;
-
-  document.getElementById("moduleEditor").value =
-    JSON.stringify(siteData[key] || [], null, 2);
-
-  document.querySelectorAll(".nav-btn").forEach(el => {
-    el.classList.remove("active");
-  });
-}
-
-function saveModule() {
-  if (!currentModule) return;
-
-  try {
-    const parsed = JSON.parse(
-      document.getElementById("moduleEditor").value
+  try{
+    const response=await fetch(
+      DATA_URL+"?t="+Date.now(),
+      {cache:"no-store"}
     );
 
-    if (!Array.isArray(parsed)) {
-      throw new Error("This module must contain a JSON array.");
+    if(!response.ok) throw new Error("Could not load website data.");
+
+    siteData=await response.json();
+
+    if(!siteData || typeof siteData!=="object" || Array.isArray(siteData)){
+      throw new Error("Website data has an invalid format.");
     }
 
-    siteData[currentModule] = parsed;
-    updateDashboard();
-    updateJSONEditor();
-
-    showStatus(
-      "moduleStatus",
-      "Module saved locally. Remember to publish your changes.",
-      "success"
-    );
-  } catch (error) {
-    showStatus("moduleStatus", error.message, "error");
-  }
-}
-
-function resetModule() {
-  if (!currentModule) return;
-
-  document.getElementById("moduleEditor").value =
-    JSON.stringify(siteData[currentModule] || [], null, 2);
-
-  showStatus("moduleStatus", "Editor reloaded.", "info");
-}
-
-function updateJSONEditor() {
-  document.getElementById("jsonEditor").value =
-    JSON.stringify(siteData, null, 2);
-}
-
-function saveJSONEditor() {
-  try {
-    const parsed = JSON.parse(
-      document.getElementById("jsonEditor").value
-    );
-
-    if (!parsed || typeof parsed !== "object" || Array.isArray(parsed)) {
-      throw new Error("The main data must be a JSON object.");
+    if(!Array.isArray(siteData.matches)){
+      siteData.matches=[];
     }
 
-    siteData = parsed;
-    defaults();
-    updateDashboard();
-    renderVideos();
-    renderGallery();
-    updateJSONEditor();
+    matches=siteData.matches;
+    renderMatches();
 
-    showStatus(
-      "jsonStatus",
-      "JSON applied locally. Publish to update the website.",
-      "success"
-    );
-  } catch (error) {
-    showStatus("jsonStatus", error.message, "error");
+    message("globalMessage","Website data loaded successfully.","good");
+
+  }catch(error){
+    message("globalMessage",error.message,"bad");
   }
 }
 
-function resetJSONEditor() {
-  updateJSONEditor();
-  showStatus("jsonStatus", "Editor reset to current data.", "info");
-}
+function saveMatch(){
+  const id=document.getElementById("matchId").value;
+  const title=document.getElementById("matchTitle").value.trim();
+  const team1=document.getElementById("team1").value.trim();
+  const team2=document.getElementById("team2").value.trim();
+  const tournament=document.getElementById("tournament").value.trim();
+  const date=document.getElementById("matchDate").value;
+  const streamUrl=document.getElementById("streamUrl").value.trim();
+  const status=document.getElementById("matchStatus").value;
 
-async function loadWebsite() {
-  showStatus("globalStatus", "Loading website data...", "info");
-
-  try {
-    const response = await fetch(
-      "./data/site-content.json?t=" + Date.now(),
-      { cache: "no-store" }
-    );
-
-    if (!response.ok) {
-      throw new Error("Could not load site-content.json");
-    }
-
-    siteData = await response.json();
-    defaults();
-
-    updateDashboard();
-    updateJSONEditor();
-    renderVideos();
-    renderGallery();
-
-    showStatus("globalStatus", "Website data loaded successfully.", "success");
-  } catch (error) {
-    defaults();
-    updateDashboard();
-    updateJSONEditor();
-    renderVideos();
-    renderGallery();
-
-    showStatus(
-      "globalStatus",
-      "Could not load website data. Check that data/site-content.json exists. " +
-      error.message,
-      "error"
-    );
-  }
-}
-
-async function publishWebsite() {
-  const password = prompt("Enter your admin password:");
-
-  if (!password) return;
-
-  const confirmed = confirm(
-    "Publish all current changes to SPORTSOFFICIAL007 LIVE?"
-  );
-
-  if (!confirmed) return;
-
-  showStatus("globalStatus", "Publishing website updates...", "info");
-
-  try {
-    defaults();
-
-    const response = await fetch(API_PUBLISH, {
-      method: "POST",
-      headers: {
-        "Content-Type": "application/json",
-        "Authorization": "Bearer " + password
-      },
-      body: JSON.stringify(siteData)
-    });
-
-    const result = await response.json().catch(() => ({}));
-
-    if (!response.ok) {
-      throw new Error(result.error || "Publishing failed.");
-    }
-
-    showStatus(
-      "globalStatus",
-      result.message || "Changes published successfully. Refresh your main website to check.",
-      "success"
-    );
-
-    updateDashboard();
-    updateJSONEditor();
-
-  } catch (error) {
-    showStatus("globalStatus", error.message, "error");
-  }
-}
-
-/* VIDEO MANAGER */
-
-function saveVideo() {
-  const id = document.getElementById("videoId").value.trim();
-  const title = document.getElementById("videoTitle").value.trim();
-  const contentType = document.getElementById("videoType").value.trim();
-  const description = document.getElementById("videoDescription").value.trim();
-  const thumbnail = document.getElementById("videoThumbnail").value.trim();
-  const videoUrl = document.getElementById("videoUrl").value.trim();
-  const buttonText =
-    document.getElementById("videoButtonText").value.trim() || "Watch Now";
-  const duration = document.getElementById("videoDuration").value.trim();
-  const status = document.getElementById("videoStatus").value;
-
-  if (!title || !contentType || !videoUrl) {
-    showStatus(
-      "videoFormStatus",
-      "Please fill in the title, content type and video URL.",
-      "error"
-    );
+  if(!title || !team1 || !team2 || !streamUrl){
+    message("formMessage","Please complete all required fields.","bad");
     return;
   }
 
-  try {
-    const parsedVideoUrl = new URL(videoUrl);
-    if (!["http:", "https:"].includes(parsedVideoUrl.protocol)) {
-      throw new Error("Only HTTP and HTTPS video URLs are supported.");
+  try{
+    const url=new URL(streamUrl);
+    if(!["http:","https:"].includes(url.protocol)){
+      throw new Error("Only HTTP and HTTPS URLs are allowed.");
     }
-
-    if (thumbnail) {
-      const parsedThumbnail = new URL(thumbnail);
-      if (!["http:", "https:"].includes(parsedThumbnail.protocol)) {
-        throw new Error("Thumbnail must use an HTTP or HTTPS URL.");
-      }
-    }
-  } catch (error) {
-    showStatus("videoFormStatus", error.message || "Enter valid URLs.", "error");
+  }catch(error){
+    message("formMessage","Please enter a valid stream URL.","bad");
     return;
   }
 
-  defaults();
-
-  const video = {
-    id: id || (
-      "video-" + Date.now() + "-" +
-      Math.random().toString(36).slice(2, 7)
-    ),
+  const match={
+    id:id || makeId(),
     title,
-    contentType,
-    description,
-    thumbnail,
-    videoUrl,
-    buttonText,
-    duration,
+    team1,
+    team2,
+    tournament,
+    date,
+    streamUrl,
     status,
-    updatedAt: new Date().toISOString()
+    updatedAt:new Date().toISOString()
   };
 
-  const existingIndex = siteData.videos.findIndex(item => item.id === video.id);
+  const index=matches.findIndex(item=>item.id===match.id);
 
-  if (existingIndex >= 0) {
-    siteData.videos[existingIndex] = video;
-  } else {
-    siteData.videos.unshift(video);
+  if(index>=0){
+    matches[index]=match;
+  }else{
+    matches.unshift(match);
   }
 
-  updateDashboard();
-  updateJSONEditor();
-  renderVideos();
-  clearVideoForm();
+  siteData.matches=matches;
 
-  showStatus(
-    "videoFormStatus",
-    "Video saved locally. Click Publish Website to make it live.",
-    "success"
+  clearForm();
+  renderMatches();
+
+  message(
+    "formMessage",
+    "Match saved locally. Publish changes to update your website.",
+    "good"
   );
 }
 
-function clearVideoForm() {
-  document.getElementById("videoId").value = "";
-  document.getElementById("videoTitle").value = "";
-  document.getElementById("videoType").value = "";
-  document.getElementById("videoDescription").value = "";
-  document.getElementById("videoThumbnail").value = "";
-  document.getElementById("videoUrl").value = "";
-  document.getElementById("videoButtonText").value = "";
-  document.getElementById("videoDuration").value = "";
-  document.getElementById("videoStatus").value = "published";
-  document.getElementById("videoFormTitle").textContent = "Add New Video";
+function editMatch(id){
+  const match=matches.find(item=>item.id===id);
+  if(!match)return;
 
-  const status = document.getElementById("videoFormStatus");
-  status.className = "status";
-  status.textContent = "";
-}
+  document.getElementById("matchId").value=match.id || "";
+  document.getElementById("matchTitle").value=match.title || "";
+  document.getElementById("team1").value=match.team1 || "";
+  document.getElementById("team2").value=match.team2 || "";
+  document.getElementById("tournament").value=match.tournament || "";
+  document.getElementById("matchDate").value=match.date || "";
+  document.getElementById("streamUrl").value=match.streamUrl || "";
+  document.getElementById("matchStatus").value=match.status || "upcoming";
 
-function editVideo(id) {
-  const video = (siteData.videos || []).find(item => item.id === id);
-  if (!video) return;
-
-  document.getElementById("videoId").value = video.id || "";
-  document.getElementById("videoTitle").value = video.title || "";
-  document.getElementById("videoType").value = video.contentType || "";
-  document.getElementById("videoDescription").value = video.description || "";
-  document.getElementById("videoThumbnail").value = video.thumbnail || "";
-  document.getElementById("videoUrl").value = video.videoUrl || "";
-  document.getElementById("videoButtonText").value = video.buttonText || "";
-  document.getElementById("videoDuration").value = video.duration || "";
-  document.getElementById("videoStatus").value = video.status || "published";
-
-  document.getElementById("videoFormTitle").textContent = "Edit Video";
-
-  openPage("videos");
-  document.getElementById("videoTitle").scrollIntoView({
-    behavior: "smooth",
-    block: "center"
+  document.getElementById("matchTitle").scrollIntoView({
+    behavior:"smooth",block:"center"
   });
+
+  message("formMessage","Editing selected match.","info");
 }
 
-function deleteVideo(id) {
-  const confirmed = confirm("Delete this video from the admin data?");
-  if (!confirmed) return;
+function deleteMatch(id){
+  if(!confirm("Delete this match?"))return;
 
-  siteData.videos = (siteData.videos || []).filter(item => item.id !== id);
+  matches=matches.filter(item=>item.id!==id);
+  siteData.matches=matches;
 
-  updateDashboard();
-  updateJSONEditor();
-  renderVideos();
-
-  showStatus(
-    "globalStatus",
-    "Video removed locally. Publish to update the website.",
-    "success"
+  renderMatches();
+  message(
+    "globalMessage",
+    "Match deleted locally. Publish to update the website.",
+    "good"
   );
 }
 
-function renderVideos() {
-  defaults();
+function clearForm(){
+  document.getElementById("matchId").value="";
+  document.getElementById("matchTitle").value="";
+  document.getElementById("team1").value="";
+  document.getElementById("team2").value="";
+  document.getElementById("tournament").value="";
+  document.getElementById("matchDate").value="";
+  document.getElementById("streamUrl").value="";
+  document.getElementById("matchStatus").value="upcoming";
+}
 
-  const container = document.getElementById("videoList");
-  const count = document.getElementById("videoCount");
+function renderMatches(){
+  const container=document.getElementById("matchList");
+  container.innerHTML="";
 
-  if (!container || !count) return;
-
-  const videos = siteData.videos || [];
-  count.textContent = videos.length + " videos";
-
-  container.innerHTML = "";
-
-  if (!videos.length) {
-    container.innerHTML = `
-      <div class="empty" style="grid-column:1/-1">
-        No videos added yet. Use the form above to add your first video.
-      </div>
-    `;
+  if(!matches.length){
+    container.textContent="No matches added yet.";
     return;
   }
 
-  videos.forEach(video => {
-    const card = document.createElement("div");
-    card.className = "video-card";
+  matches.forEach(match=>{
+    const card=document.createElement("div");
+    card.className="match";
 
-    const image = document.createElement("img");
-    image.src = video.thumbnail || "";
-    image.alt = video.title || "Video thumbnail";
-    image.onerror = () => {
-      image.style.display = "none";
-    };
+    const title=document.createElement("h3");
+    title.textContent=match.title || "Untitled match";
 
-    const body = document.createElement("div");
-    body.className = "video-card-body";
+    const teams=document.createElement("p");
+    teams.textContent=
+      (match.team1 || "")+" vs "+(match.team2 || "");
 
-    const title = document.createElement("h3");
-    title.textContent = video.title || "Untitled video";
+    const tournament=document.createElement("p");
+    tournament.textContent=match.tournament || "Tournament not specified";
 
-    const type = document.createElement("span");
-    type.className = "tag";
-    type.textContent = video.contentType || "Video";
+    const status=document.createElement("span");
+    status.className="tag "+(match.status || "upcoming");
+    status.textContent=(match.status || "upcoming").toUpperCase();
 
-    const status = document.createElement("span");
-    status.className = "tag" + (
-      video.status === "draft" ? " draft" : ""
-    );
-    status.textContent = video.status || "published";
+    const date=document.createElement("p");
+    date.textContent=match.date
+      ? "Date: "+match.date.replace("T"," ")
+      : "Date not specified";
 
-    const description = document.createElement("p");
-    description.textContent = video.description || "No description provided.";
+    const actions=document.createElement("div");
+    actions.className="buttons";
 
-    const duration = document.createElement("p");
-    duration.textContent = video.duration
-      ? "Duration: " + video.duration
-      : "";
+    const edit=document.createElement("button");
+    edit.className="primary";
+    edit.textContent="Edit";
+    edit.onclick=()=>editMatch(match.id);
 
-    const actions = document.createElement("div");
-    actions.className = "btn-row";
+    const remove=document.createElement("button");
+    remove.className="danger";
+    remove.textContent="Delete";
+    remove.onclick=()=>deleteMatch(match.id);
 
-    const edit = document.createElement("button");
-    edit.className = "btn btn-primary";
-    edit.textContent = "Edit";
-    edit.onclick = () => editVideo(video.id);
-
-    const remove = document.createElement("button");
-    remove.className = "btn btn-danger";
-    remove.textContent = "Delete";
-    remove.onclick = () => deleteVideo(video.id);
-
-    actions.append(edit, remove);
-    body.append(type, status, title, description, duration, actions);
-    card.append(image, body);
+    actions.append(edit,remove);
+    card.append(title,teams,tournament,status,date,actions);
     container.appendChild(card);
   });
 }
 
-/* IMAGE UPLOAD */
-
-document.getElementById("imageFile").addEventListener("change", event => {
-  selectedFile = event.target.files[0] || null;
-
-  const preview = document.getElementById("imagePreview");
-
-  if (!selectedFile) {
-    preview.style.display = "none";
-    preview.src = "";
+async function publishWebsite(){
+  if(!siteData || !Array.isArray(siteData.matches)){
+    message("globalMessage","Load website data before publishing.","bad");
     return;
   }
 
-  if (!["image/jpeg", "image/png", "image/webp"].includes(selectedFile.type)) {
-    showStatus("uploadStatus", "Choose a JPG, PNG or WebP image.", "error");
-    selectedFile = null;
-    event.target.value = "";
-    preview.style.display = "none";
-    return;
-  }
+  const password=prompt("Enter your admin password:");
+  if(!password)return;
 
-  if (selectedFile.size > 2.5 * 1024 * 1024) {
-    showStatus("uploadStatus", "Image must be smaller than 2.5 MB.", "error");
-    selectedFile = null;
-    event.target.value = "";
-    preview.style.display = "none";
-    return;
-  }
+  if(!confirm("Publish your match updates to the website?"))return;
 
-  if (previewURL) URL.revokeObjectURL(previewURL);
+  message("globalMessage","Publishing updates...");
 
-  previewURL = URL.createObjectURL(selectedFile);
-  preview.src = previewURL;
-  preview.style.display = "block";
-
-  showStatus("uploadStatus", "Image selected. Ready to upload.", "success");
-});
-
-function clearImageSelection() {
-  selectedFile = null;
-  document.getElementById("imageFile").value = "";
-
-  const preview = document.getElementById("imagePreview");
-  preview.src = "";
-  preview.style.display = "none";
-
-  if (previewURL) {
-    URL.revokeObjectURL(previewURL);
-    previewURL = "";
-  }
-
-  showStatus("uploadStatus", "Selection cleared.", "info");
-}
-
-function readAsDataURL(file) {
-  return new Promise((resolve, reject) => {
-    const reader = new FileReader();
-
-    reader.onload = () => resolve(reader.result);
-    reader.onerror = () => reject(new Error("Could not read the image."));
-
-    reader.readAsDataURL(file);
-  });
-}
-
-async function uploadImage() {
-  if (!selectedFile) {
-    showStatus("uploadStatus", "Please select an image first.", "error");
-    return;
-  }
-
-  showStatus("uploadStatus", "Uploading image...", "info");
-
-  try {
-    const dataURL = await readAsDataURL(selectedFile);
-
-    const response = await fetch(API_UPLOAD, {
-      method: "POST",
-      headers: {
-        "Content-Type": "application/json"
+  try{
+    const response=await fetch(PUBLISH_URL,{
+      method:"POST",
+      headers:{
+        "Content-Type":"application/json",
+        "Authorization":"Bearer "+password
       },
-      body: JSON.stringify({
-        fileName: selectedFile.name,
-        mimeType: selectedFile.type,
-        imageBase64: dataURL.split(",")[1]
-      })
+      body:JSON.stringify(siteData)
     });
 
-    const result = await response.json().catch(() => ({}));
+    const result=await response.json().catch(()=>({}));
 
-    if (!response.ok) {
-      throw new Error(result.error || "Image upload failed.");
+    if(!response.ok){
+      throw new Error(result.error || "Publishing failed.");
     }
 
-    const imageUrl = result.url || result.imageUrl || result.path;
-
-    if (!imageUrl) {
-      throw new Error("Upload response did not include an image URL.");
-    }
-
-    defaults();
-
-    siteData.media.unshift({
-      url: imageUrl,
-      name: selectedFile.name,
-      uploadedAt: new Date().toISOString()
-    });
-
-    updateDashboard();
-    updateJSONEditor();
-    renderGallery();
-
-    clearImageSelection();
-
-    showStatus(
-      "uploadStatus",
-      "Image uploaded successfully. Image URL: " + imageUrl,
-      "success"
+    message(
+      "globalMessage",
+      result.message || "Published successfully. Check your main website.",
+      "good"
     );
 
-  } catch (error) {
-    showStatus("uploadStatus", error.message, "error");
+  }catch(error){
+    message("globalMessage",error.message,"bad");
   }
 }
 
-function renderGallery() {
-  defaults();
-
-  const gallery = document.getElementById("mediaGallery");
-  if (!gallery) return;
-
-  gallery.innerHTML = "";
-
-  const media = siteData.media || [];
-
-  if (!media.length) {
-    gallery.innerHTML = `
-      <div class="empty" style="grid-column:1/-1">
-        No media items found.
-      </div>
-    `;
-    return;
-  }
-
-  media.forEach(item => {
-    const url = typeof item === "string" ? item : item.url;
-    const name = typeof item === "string"
-      ? item
-      : item.name || item.url;
-
-    if (!url) return;
-
-    const card = document.createElement("div");
-    card.className = "media-item";
-
-    const image = document.createElement("img");
-    image.src = url;
-    image.alt = name || "Uploaded image";
-    image.onerror = () => {
-      image.style.display = "none";
-    };
-
-    const caption = document.createElement("p");
-    caption.textContent = name || "Uploaded image";
-
-    const copy = document.createElement("button");
-    copy.className = "btn";
-    copy.style.width = "100%";
-    copy.style.borderRadius = "0";
-    copy.textContent = "Copy Image URL";
-    copy.onclick = async () => {
-      try {
-        await navigator.clipboard.writeText(url);
-        showStatus("globalStatus", "Image URL copied.", "success");
-      } catch {
-        prompt("Copy this image URL:", url);
-      }
-    };
-
-    card.append(image, caption, copy);
-    gallery.appendChild(card);
-  });
-}
-
-/* START ADMIN */
-
-buildModuleCards();
 loadWebsite();
-
 </script>
+
 </body>
 </html>
