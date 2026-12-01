@@ -3,74 +3,254 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="theme-color" content="#080d18">
-<title>SPORTSOFFICIAL007 | Live Match Admin</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#070b14">
+<title>SPORTSOFFICIAL007 | Admin Panel</title>
 
 <style>
-*{box-sizing:border-box}
-body{
-  margin:0;background:#080d18;color:#f4f7ff;
-  font-family:Arial,sans-serif
+:root {
+  --bg: #070b14;
+  --panel: #101827;
+  --panel2: #151f31;
+  --blue: #168cff;
+  --cyan: #00d5ff;
+  --text: #f4f7ff;
+  --muted: #9baac0;
+  --border: #26354b;
+  --red: #ff5268;
+  --green: #20d99a;
 }
-header{
-  padding:18px;background:#101a2b;
-  border-bottom:1px solid #263752;
-  display:flex;justify-content:space-between;
-  align-items:center;gap:10px;flex-wrap:wrap
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
 }
-header h2{margin:0;font-size:19px}
-header span{color:#00d5ff}
-main{width:min(900px,94%);margin:25px auto}
-.panel{
-  background:#101a2b;border:1px solid #263752;
-  border-radius:14px;padding:18px;margin-bottom:18px
+
+body {
+  background: var(--bg);
+  color: var(--text);
+  font-family: Arial, sans-serif;
+  min-height: 100vh;
 }
-h2,h3{margin-top:0}
-label{
-  display:block;font-size:13px;font-weight:bold;
-  margin:13px 0 7px
+
+header {
+  background: #0c1422;
+  border-bottom: 1px solid var(--border);
+  padding: 18px 16px;
+  position: sticky;
+  top: 0;
+  z-index: 10;
 }
-input,select,textarea{
-  width:100%;padding:12px;border-radius:8px;
-  background:#091321;color:white;
-  border:1px solid #34445e;outline:none
+
+.header-inner {
+  max-width: 1100px;
+  margin: auto;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
 }
-input:focus,select:focus{border-color:#00d5ff}
-button{
-  padding:11px 15px;border:0;border-radius:8px;
-  color:white;background:#263752;font-weight:bold;
-  cursor:pointer
+
+.brand {
+  font-size: 19px;
+  font-weight: 900;
+  letter-spacing: .5px;
 }
-.primary{background:#168cff}
-.success{background:#087f5b}
-.danger{background:#a83248}
-.buttons{display:flex;gap:8px;flex-wrap:wrap;margin-top:15px}
-.status{
-  display:none;padding:12px;border-radius:8px;
-  margin-top:12px;font-size:13px;overflow-wrap:anywhere
+
+.brand span {
+  color: var(--cyan);
 }
-.status.info{display:block;background:#142f4c;color:#a9d9ff}
-.status.good{display:block;background:#103b32;color:#8ff0d0}
-.status.bad{display:block;background:#421d29;color:#ffabb7}
-.match{
-  background:#142138;border:1px solid #34445e;
-  border-radius:10px;padding:15px;margin:12px 0
+
+.admin-label {
+  color: var(--cyan);
+  border: 1px solid #168cff66;
+  background: #168cff16;
+  padding: 7px 10px;
+  border-radius: 20px;
+  font-size: 11px;
+  font-weight: bold;
 }
-.match h3{margin:0 0 8px}
-.match p{color:#aabbd2;font-size:13px;line-height:1.5}
-.tag{
-  display:inline-block;background:#17365c;
-  color:#b9e3ff;padding:5px 8px;
-  border-radius:5px;font-size:11px;margin:3px
+
+main {
+  max-width: 1100px;
+  padding: 22px 15px 50px;
+  margin: auto;
 }
-.live{background:#642333;color:#ffb5c0}
-.upcoming{background:#59451d;color:#ffe0a1}
-.completed{background:#174638;color:#a4f2d5}
-small{color:#9aabc4}
-@media(max-width:500px){
-  header{align-items:flex-start}
-  .panel{padding:14px}
+
+.welcome {
+  margin-bottom: 22px;
+}
+
+.welcome h1 {
+  font-size: 25px;
+  margin-bottom: 8px;
+}
+
+.welcome p {
+  color: var(--muted);
+  font-size: 13px;
+  line-height: 1.6;
+}
+
+.stats {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 12px;
+  margin-bottom: 22px;
+}
+
+.stat {
+  background: var(--panel);
+  border: 1px solid var(--border);
+  border-radius: 13px;
+  padding: 16px 12px;
+}
+
+.stat small {
+  display: block;
+  color: var(--muted);
+  font-size: 11px;
+  margin-bottom: 8px;
+}
+
+.stat strong {
+  font-size: 25px;
+}
+
+.section {
+  background: var(--panel);
+  border: 1px solid var(--border);
+  border-radius: 15px;
+  padding: 18px;
+  margin-bottom: 20px;
+}
+
+.section-heading {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 18px;
+}
+
+.section-heading h2 {
+  font-size: 18px;
+}
+
+.section-heading p {
+  color: var(--muted);
+  font-size: 12px;
+  margin-top: 5px;
+}
+
+.form-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 14px;
+}
+
+.field {
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+}
+
+.field.full {
+  grid-column: 1 / -1;
+}
+
+label {
+  color: #cbd7e8;
+  font-size: 12px;
+  font-weight: bold;
+}
+
+input, select, textarea {
+  width: 100%;
+  background: #080f1c;
+  color: white;
+  border: 1px solid var(--border);
+  border-radius: 9px;
+  padding: 13px;
+  font-size: 14px;
+  outline: none;
+}
+
+input:focus, select:focus, textarea:focus {
+  border-color: var(--blue);
+  box-shadow: 0 0 0 2px #168cff20;
+}
+
+input::placeholder {
+  color: #687991;
+}
+
+select option {
+  background: #101827;
+}
+
+.help {
+  color: var(--muted);
+  font-size: 11px;
+  line-height: 1.5;
+}
+
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-top: 18px;
+}
+
+.btn {
+  border: 0;
+  border-radius: 9px;
+  padding: 12px 16px;
+  font-size: 13px;
+  font-weight: bold;
+  cursor: pointer;
+}
+
+.btn-primary {
+  color: white;
+  background: linear-gradient(100deg, #087cff, #00b8ed);
+}
+
+.btn-secondary {
+  color: white;
+  background: #26354b;
+}
+
+.btn-danger {
+  color: white;
+  background: #8e2638;
+}
+
+.btn:disabled {
+  opacity: .55;
+  cursor: not-allowed;
+}
+
+#message {
+  display: none;
+  padding: 12px;
+  margin-bottom: 16px;
+  border-radius: 9px;
+  font-size: 13px;
+  line-height: 1.5;
+}
+
+#message.success {
+  display: block;
+  background: #123c31;
+  color: #7fffd0;
+}
+
+#message.error {
+  display: block;
+  background: #481d29;
+  color: #ffb4bf;
 }
 </style>
 </head>
@@ -78,316 +258,608 @@ small{color:#9aabc4}
 <body>
 
 <header>
-  <h2>SPORTS<span>OFFICIAL007</span> ADMIN</h2>
-  <button class="primary" onclick="publishWebsite()">Publish Website</button>
+  <div class="header-inner">
+    <div class="brand">
+      SPORTS<span>OFFICIAL007</span>
+    </div>
+    <div class="admin-label">ADMIN CONTROL CENTRE</div>
+  </div>
 </header>
 
 <main>
 
-  <section class="panel">
-    <h2>Live Match Manager</h2>
-    <p><small>Add and manage your authorised live match streams.</small></p>
+  <div class="welcome">
+    <h1>Sports Admin Dashboard</h1>
+    <p>Manage your sports content and publish updates to SPORTSOFFICIAL007 LIVE.</p>
+  </div>
 
-    <input type="hidden" id="matchId">
+  <div id="message"></div>
 
-    <label>Match Title *</label>
-    <input id="matchTitle" placeholder="India vs New Zealand">
-
-    <label>Team 1 *</label>
-    <input id="team1" placeholder="India">
-
-    <label>Team 2 *</label>
-    <input id="team2" placeholder="New Zealand">
-
-    <label>Tournament</label>
-    <input id="tournament" placeholder="Test Series 2026">
-
-    <label>Match Date & Time</label>
-    <input id="matchDate" type="datetime-local">
-
-    <label>Authorised Live Stream URL *</label>
-    <input id="streamUrl" type="url"
-      placeholder="https://example.com/your-live-stream">
-
-    <small>
-      Use a stream you own or have permission to distribute.
-      A normal webpage URL may not work in an embedded video player.
-    </small>
-
-    <label>Match Status</label>
-    <select id="matchStatus">
-      <option value="upcoming">UPCOMING</option>
-      <option value="live">LIVE</option>
-      <option value="completed">COMPLETED</option>
-    </select>
-
-    <div class="buttons">
-      <button class="primary" onclick="saveMatch()">Save Match</button>
-      <button onclick="clearForm()">Clear Form</button>
+  <div class="stats">
+    <div class="stat">
+      <small>Total Matches</small>
+      <strong id="totalMatches">0</strong>
     </div>
 
-    <div id="formMessage" class="status"></div>
-  </section>
-
-  <section class="panel">
-    <h2>Match List</h2>
-    <div id="matchList">Loading matches...</div>
-  </section>
-
-  <section class="panel">
-    <h2>Website Publishing</h2>
-    <p><small>Save your changes and publish them to the main website.</small></p>
-    <div class="buttons">
-      <button onclick="loadWebsite()">Reload Website Data</button>
-      <button class="success" onclick="publishWebsite()">Publish Changes</button>
+    <div class="stat">
+      <small>Live Matches</small>
+      <strong id="liveMatches">0</strong>
     </div>
-    <div id="globalMessage" class="status"></div>
+
+    <div class="stat">
+      <small>Upcoming</small>
+      <strong id="upcomingMatches">0</strong>
+    </div>
+  </div>
+
+  <section class="section">
+    <div class="section-heading">
+      <div>
+        <h2 id="formHeading">Add New Match</h2>
+        <p>Add match information to your website.</p>
+      </div>
+    </div>
+
+    <form id="matchForm">
+
+      <div class="form-grid">
+
+        <div class="field full">
+          <label for="matchTitle">Match Title *</label>
+          <input
+            id="matchTitle"
+            type="text"
+            placeholder="Example: India vs New Zealand"
+            required
+          >
+        </div>
+
+        <div class="field">
+          <label for="team1">Team 1 *</label>
+          <input
+            id="team1"
+            type="text"
+            placeholder="India"
+            required
+          >
+        </div>
+
+        <div class="field">
+          <label for="team2">Team 2 *</label>
+          <input
+            id="team2"
+            type="text"
+            placeholder="New Zealand"
+            required
+          >
+        </div>
+
+        <div class="field full">
+          <label for="tournament">Tournament *</label>
+          <input
+            id="tournament"
+            type="text"
+            placeholder="Example: International Test Series"
+            required
+          >
+        </div>
+
+        <div class="field">
+          <label for="matchDate">Match Date *</label>
+          <input
+            id="matchDate"
+            type="date"
+            required
+          >
+        </div>
+
+        <div class="field">
+          <label for="matchTime">Match Time *</label>
+          <input
+            id="matchTime"
+            type="time"
+            required
+          >
+        </div>
+
+        <div class="field full">
+          <label for="matchStatus">Match Status *</label>
+          <select id="matchStatus" required>
+            <option value="upcoming">Upcoming</option>
+            <option value="live">Live Now</option>
+            <option value="completed">Completed</option>
+          </select>
+        </div>
+
+        <div class="field full">
+          <label for="streamUrl">Authorised Stream URL</label>
+          <input
+            id="streamUrl"
+            type="url"
+            placeholder="https://example.com/your-authorised-stream"
+          >
+          <span class="help">
+            Optional. Add only a stream link that you own or have permission to distribute.
+          </span>
+        </div>
+
+      </div>
+
+      <div class="actions">
+        <button class="btn btn-primary" type="submit" id="saveButton">
+          Save Match
+        </button>
+
+        <button
+          class="btn btn-secondary"
+          type="button"
+          id="cancelEditButton"
+          style="display:none"
+          onclick="cancelEdit()"
+        >
+          Cancel Edit
+        </button>
+
+        <button
+          class="btn btn-secondary"
+          type="button"
+          onclick="resetMatchForm()"
+        >
+          Clear Form
+        </button>
+      </div>
+
+    </form>
+  </section>
+
+  <section class="section">
+    <div class="section-heading">
+      <div>
+        <h2>Manage Matches</h2>
+        <p>Edit or remove matches from your website data.</p>
+      </div>
+
+      <button
+        class="btn btn-secondary"
+        type="button"
+        onclick="loadWebsite()"
+      >
+        Refresh
+      </button>
+    </div>
+
+    <div id="matchesList">
+      <p class="help">Loading matches...</p>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="section-heading">
+      <div>
+        <h2>Publish Website</h2>
+        <p>Send your latest saved changes to the live website.</p>
+      </div>
+    </div>
+
+    <p class="help">
+      Saving a match here does not publish it immediately.
+      Use the button below to publish your changes.
+    </p>
+
+    <div class="actions">
+      <button
+        class="btn btn-primary"
+        type="button"
+        id="publishButton"
+        onclick="publishWebsite()"
+      >
+        Publish Website
+      </button>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="section-heading">
+      <div>
+        <h2>Website Connection</h2>
+        <p>Check whether the admin panel can load your website data.</p>
+      </div>
+    </div>
+
+    <p id="connectionStatus" class="help">
+      Checking connection...
+    </p>
   </section>
 
 </main>
+</body>
+</html>
 
 <script>
-const DATA_URL = "./data/site-content.json";
-const PUBLISH_URL = "./api/publish";
+let siteData = {
+  matches: [],
+  fixtures: [],
+  results: []
+};
 
-let siteData = {};
-let matches = [];
+let editingId = null;
 
-function message(id,text,type="info"){
-  const el=document.getElementById(id);
-  el.className="status "+type;
-  el.textContent=text;
+// Escape HTML to safely display entered text
+function escapeHTML(value) {
+  return String(value ?? "").replace(/[&<>"']/g, char => ({
+    "&": "&amp;",
+    "<": "&lt;",
+    ">": "&gt;",
+    '"': "&quot;",
+    "'": "&#39;"
+  })[char]);
 }
 
-function makeId(){
-  return "match-"+Date.now()+"-"+
-    Math.random().toString(36).slice(2,7);
+// Show notification
+function showMessage(message, type = "success") {
+  const box = document.getElementById("message");
+
+  box.textContent = message;
+  box.className = type;
+
+  window.scrollTo({
+    top: 0,
+    behavior: "smooth"
+  });
+
+  setTimeout(() => {
+    box.style.display = "none";
+  }, 5000);
 }
 
-async function loadWebsite(){
-  message("globalMessage","Loading website data...");
+// Update dashboard statistics
+function updateStats() {
+  document.getElementById("totalMatches").textContent =
+    siteData.matches.length;
 
-  try{
-    const response=await fetch(
-      DATA_URL+"?t="+Date.now(),
-      {cache:"no-store"}
+  document.getElementById("liveMatches").textContent =
+    siteData.matches.filter(m => m.status === "live").length;
+
+  document.getElementById("upcomingMatches").textContent =
+    siteData.matches.filter(m => m.status === "upcoming").length;
+}
+
+// Load website data
+async function loadWebsite() {
+  const connection = document.getElementById("connectionStatus");
+
+  connection.textContent = "Connecting to website...";
+
+  try {
+    const response = await fetch(
+      "/data/site-content.json?t=" + Date.now(),
+      { cache: "no-store" }
     );
 
-    if(!response.ok) throw new Error("Could not load website data.");
-
-    siteData=await response.json();
-
-    if(!siteData || typeof siteData!=="object" || Array.isArray(siteData)){
-      throw new Error("Website data has an invalid format.");
+    if (!response.ok) {
+      throw new Error("Could not load website data.");
     }
 
-    if(!Array.isArray(siteData.matches)){
-      siteData.matches=[];
-    }
+    const data = await response.json();
 
-    matches=siteData.matches;
+    siteData = {
+      ...data,
+      matches: Array.isArray(data.matches) ? data.matches : [],
+      fixtures: Array.isArray(data.fixtures) ? data.fixtures : [],
+      results: Array.isArray(data.results) ? data.results : []
+    };
+
     renderMatches();
+    updateStats();
 
-    message("globalMessage","Website data loaded successfully.","good");
+    connection.textContent =
+      "Connected successfully. Website data loaded.";
 
-  }catch(error){
-    message("globalMessage",error.message,"bad");
+    connection.style.color = "#20d99a";
+
+  } catch (error) {
+    connection.textContent = error.message;
+    connection.style.color = "#ff7184";
+
+    showMessage(error.message, "error");
   }
 }
 
-function saveMatch(){
-  const id=document.getElementById("matchId").value;
-  const title=document.getElementById("matchTitle").value.trim();
-  const team1=document.getElementById("team1").value.trim();
-  const team2=document.getElementById("team2").value.trim();
-  const tournament=document.getElementById("tournament").value.trim();
-  const date=document.getElementById("matchDate").value;
-  const streamUrl=document.getElementById("streamUrl").value.trim();
-  const status=document.getElementById("matchStatus").value;
+// Display matches
+function renderMatches() {
+  const container = document.getElementById("matchesList");
 
-  if(!title || !team1 || !team2 || !streamUrl){
-    message("formMessage","Please complete all required fields.","bad");
+  if (!siteData.matches.length) {
+    container.innerHTML =
+      '<p class="help">No matches added yet.</p>';
     return;
   }
 
-  try{
-    const url=new URL(streamUrl);
-    if(!["http:","https:"].includes(url.protocol)){
-      throw new Error("Only HTTP and HTTPS URLs are allowed.");
+  container.innerHTML = siteData.matches.map(match => {
+    const status = match.status || "upcoming";
+
+    const statusLabel = {
+      live: "LIVE",
+      upcoming: "UPCOMING",
+      completed: "COMPLETED"
+    }[status] || "UPCOMING";
+
+    const dateTime = [
+      match.date || "",
+      match.time || ""
+    ].filter(Boolean).join(" ");
+
+    return `
+      <div style="
+        background:#080f1c;
+        border:1px solid #26354b;
+        border-radius:12px;
+        padding:15px;
+        margin-bottom:12px;
+      ">
+        <div style="
+          display:flex;
+          justify-content:space-between;
+          align-items:center;
+          gap:10px;
+          flex-wrap:wrap;
+          margin-bottom:10px;
+        ">
+          <strong>${escapeHTML(match.title)}</strong>
+
+          <span style="
+            color:${status === "live" ? "#ff6579" :
+              status === "completed" ? "#9baac0" : "#20d99a"};
+            font-size:11px;
+            font-weight:bold;
+          ">
+            ${statusLabel}
+          </span>
+        </div>
+
+        <p style="color:#a9b8cc;font-size:13px;line-height:1.8">
+          ${escapeHTML(match.team1)} vs
+          ${escapeHTML(match.team2)}
+          <br>
+          ${escapeHTML(match.tournament)}
+          <br>
+          ${escapeHTML(dateTime)}
+        </p>
+
+        <div class="actions">
+          <button
+            class="btn btn-secondary"
+            onclick="editMatch('${escapeHTML(match.id)}')"
+            type="button"
+          >
+            Edit
+          </button>
+
+          <button
+            class="btn btn-danger"
+            onclick="deleteMatch('${escapeHTML(match.id)}')"
+            type="button"
+          >
+            Delete
+          </button>
+        </div>
+      </div>
+    `;
+  }).join("");
+}
+
+// Save match
+document.getElementById("matchForm").addEventListener(
+  "submit",
+  function(event) {
+    event.preventDefault();
+
+    const match = {
+      id: editingId || (
+        window.crypto && crypto.randomUUID
+          ? crypto.randomUUID()
+          : "match-" + Date.now()
+      ),
+
+      title: document.getElementById("matchTitle").value.trim(),
+      team1: document.getElementById("team1").value.trim(),
+      team2: document.getElementById("team2").value.trim(),
+      tournament: document.getElementById("tournament").value.trim(),
+      date: document.getElementById("matchDate").value,
+      time: document.getElementById("matchTime").value,
+      status: document.getElementById("matchStatus").value,
+      streamUrl: document.getElementById("streamUrl").value.trim(),
+      updatedAt: new Date().toISOString()
+    };
+
+    if (
+      !match.title ||
+      !match.team1 ||
+      !match.team2 ||
+      !match.tournament ||
+      !match.date ||
+      !match.time
+    ) {
+      showMessage("Please complete all required fields.", "error");
+      return;
     }
-  }catch(error){
-    message("formMessage","Please enter a valid stream URL.","bad");
+
+    if (match.streamUrl) {
+      try {
+        const parsedUrl = new URL(match.streamUrl);
+
+        if (parsedUrl.protocol !== "https:" &&
+            parsedUrl.protocol !== "http:") {
+          throw new Error("Invalid URL");
+        }
+      } catch {
+        showMessage("Please enter a valid stream URL.", "error");
+        return;
+      }
+    }
+
+    if (editingId) {
+      const index = siteData.matches.findIndex(
+        item => String(item.id) === String(editingId)
+      );
+
+      if (index !== -1) {
+        siteData.matches[index] = {
+          ...siteData.matches[index],
+          ...match
+        };
+      }
+
+      showMessage("Match updated. Publish to make it live.");
+
+    } else {
+      siteData.matches.unshift(match);
+
+      showMessage("Match added. Publish to make it live.");
+    }
+
+    resetMatchForm();
+    renderMatches();
+    updateStats();
+  }
+);
+
+// Edit match
+function editMatch(id) {
+  const match = siteData.matches.find(
+    item => String(item.id) === String(id)
+  );
+
+  if (!match) {
+    showMessage("Match not found.", "error");
     return;
   }
 
-  const match={
-    id:id || makeId(),
-    title,
-    team1,
-    team2,
-    tournament,
-    date,
-    streamUrl,
-    status,
-    updatedAt:new Date().toISOString()
-  };
+  editingId = match.id;
 
-  const index=matches.findIndex(item=>item.id===match.id);
+  document.getElementById("matchTitle").value = match.title || "";
+  document.getElementById("team1").value = match.team1 || "";
+  document.getElementById("team2").value = match.team2 || "";
+  document.getElementById("tournament").value =
+    match.tournament || "";
 
-  if(index>=0){
-    matches[index]=match;
-  }else{
-    matches.unshift(match);
-  }
+  document.getElementById("matchDate").value = match.date || "";
+  document.getElementById("matchTime").value = match.time || "";
 
-  siteData.matches=matches;
+  document.getElementById("matchStatus").value =
+    match.status || "upcoming";
 
-  clearForm();
-  renderMatches();
+  document.getElementById("streamUrl").value =
+    match.streamUrl || "";
 
-  message(
-    "formMessage",
-    "Match saved locally. Publish changes to update your website.",
-    "good"
-  );
-}
+  document.getElementById("formHeading").textContent = "Edit Match";
 
-function editMatch(id){
-  const match=matches.find(item=>item.id===id);
-  if(!match)return;
+  document.getElementById("saveButton").textContent =
+    "Update Match";
 
-  document.getElementById("matchId").value=match.id || "";
-  document.getElementById("matchTitle").value=match.title || "";
-  document.getElementById("team1").value=match.team1 || "";
-  document.getElementById("team2").value=match.team2 || "";
-  document.getElementById("tournament").value=match.tournament || "";
-  document.getElementById("matchDate").value=match.date || "";
-  document.getElementById("streamUrl").value=match.streamUrl || "";
-  document.getElementById("matchStatus").value=match.status || "upcoming";
+  document.getElementById("cancelEditButton").style.display =
+    "inline-block";
 
-  document.getElementById("matchTitle").scrollIntoView({
-    behavior:"smooth",block:"center"
-  });
-
-  message("formMessage","Editing selected match.","info");
-}
-
-function deleteMatch(id){
-  if(!confirm("Delete this match?"))return;
-
-  matches=matches.filter(item=>item.id!==id);
-  siteData.matches=matches;
-
-  renderMatches();
-  message(
-    "globalMessage",
-    "Match deleted locally. Publish to update the website.",
-    "good"
-  );
-}
-
-function clearForm(){
-  document.getElementById("matchId").value="";
-  document.getElementById("matchTitle").value="";
-  document.getElementById("team1").value="";
-  document.getElementById("team2").value="";
-  document.getElementById("tournament").value="";
-  document.getElementById("matchDate").value="";
-  document.getElementById("streamUrl").value="";
-  document.getElementById("matchStatus").value="upcoming";
-}
-
-function renderMatches(){
-  const container=document.getElementById("matchList");
-  container.innerHTML="";
-
-  if(!matches.length){
-    container.textContent="No matches added yet.";
-    return;
-  }
-
-  matches.forEach(match=>{
-    const card=document.createElement("div");
-    card.className="match";
-
-    const title=document.createElement("h3");
-    title.textContent=match.title || "Untitled match";
-
-    const teams=document.createElement("p");
-    teams.textContent=
-      (match.team1 || "")+" vs "+(match.team2 || "");
-
-    const tournament=document.createElement("p");
-    tournament.textContent=match.tournament || "Tournament not specified";
-
-    const status=document.createElement("span");
-    status.className="tag "+(match.status || "upcoming");
-    status.textContent=(match.status || "upcoming").toUpperCase();
-
-    const date=document.createElement("p");
-    date.textContent=match.date
-      ? "Date: "+match.date.replace("T"," ")
-      : "Date not specified";
-
-    const actions=document.createElement("div");
-    actions.className="buttons";
-
-    const edit=document.createElement("button");
-    edit.className="primary";
-    edit.textContent="Edit";
-    edit.onclick=()=>editMatch(match.id);
-
-    const remove=document.createElement("button");
-    remove.className="danger";
-    remove.textContent="Delete";
-    remove.onclick=()=>deleteMatch(match.id);
-
-    actions.append(edit,remove);
-    card.append(title,teams,tournament,status,date,actions);
-    container.appendChild(card);
+  document.getElementById("matchForm").scrollIntoView({
+    behavior: "smooth"
   });
 }
 
-async function publishWebsite(){
-  if(!siteData || !Array.isArray(siteData.matches)){
-    message("globalMessage","Load website data before publishing.","bad");
+// Delete match
+function deleteMatch(id) {
+  const confirmed = confirm(
+    "Are you sure you want to delete this match?"
+  );
+
+  if (!confirmed) return;
+
+  siteData.matches = siteData.matches.filter(
+    item => String(item.id) !== String(id)
+  );
+
+  if (String(editingId) === String(id)) {
+    resetMatchForm();
+  }
+
+  renderMatches();
+  updateStats();
+
+  showMessage("Match deleted. Publish to update the website.");
+}
+
+// Reset form
+function resetMatchForm() {
+  document.getElementById("matchForm").reset();
+
+  editingId = null;
+
+  document.getElementById("formHeading").textContent =
+    "Add New Match";
+
+  document.getElementById("saveButton").textContent =
+    "Save Match";
+
+  document.getElementById("cancelEditButton").style.display =
+    "none";
+}
+
+// Cancel editing
+function cancelEdit() {
+  resetMatchForm();
+}
+
+// Publish website
+async function publishWebsite() {
+  const button = document.getElementById("publishButton");
+
+  const password = prompt("Enter your admin password:");
+
+  if (password === null) return;
+
+  if (!password.trim()) {
+    showMessage("Admin password is required.", "error");
     return;
   }
 
-  const password=prompt("Enter your admin password:");
-  if(!password)return;
+  button.disabled = true;
+  button.textContent = "Publishing...";
 
-  if(!confirm("Publish your match updates to the website?"))return;
+  try {
+    const response = await fetch("/api/publish", {
+      method: "POST",
 
-  message("globalMessage","Publishing updates...");
-
-  try{
-    const response=await fetch(PUBLISH_URL,{
-      method:"POST",
-      headers:{
-        "Content-Type":"application/json",
-        "Authorization":"Bearer "+password
+      headers: {
+        "Content-Type": "application/json"
       },
-      body:JSON.stringify(siteData)
+
+      body: JSON.stringify({
+        adminPassword: password,
+        siteData: siteData
+      })
     });
 
-    const result=await response.json().catch(()=>({}));
+    const result = await response.json();
 
-    if(!response.ok){
-      throw new Error(result.error || "Publishing failed.");
+    if (!response.ok || !result.success) {
+      throw new Error(
+        result.error || "Publishing failed."
+      );
     }
 
-    message(
-      "globalMessage",
-      result.message || "Published successfully. Check your main website.",
-      "good"
+    showMessage(
+      "Website published successfully! Check your live website."
     );
 
-  }catch(error){
-    message("globalMessage",error.message,"bad");
+  } catch (error) {
+    showMessage(error.message, "error");
+
+  } finally {
+    button.disabled = false;
+    button.textContent = "Publish Website";
   }
 }
 
+// Start admin panel
 loadWebsite();
 </script>
 
