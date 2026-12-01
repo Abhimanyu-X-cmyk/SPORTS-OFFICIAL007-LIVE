@@ -4,50 +4,86 @@ const crypto = require("crypto");
 module.exports = async function handler(req, res) {
   res.setHeader("Cache-Control", "no-store");
 
+  // Only allow POST requests
   if (req.method !== "POST") {
-    return res.status(405).json({ error: "Method not allowed" });
+    return res.status(405).json({
+      error: "Method not allowed"
+    });
   }
 
-  const allowedOrigin = "https://sports-official007-live.vercel.app";
-  if (req.headers.origin !== allowedOrigin) {
-    return res.status(403).json({ error: "Invalid origin" });
+  // Allowed website origin
+  const allowedOrigins = [
+    "https://sports-official007-live.vercel.app"
+  ];
+
+  const origin = req.headers.origin;
+
+  if (!origin || !allowedOrigins.includes(origin)) {
+    return res.status(403).json({
+      error: "Invalid origin"
+    });
   }
 
-  const { GITHUB_TOKEN, ADMIN_PASSWORD } = process.env;
+  // Server environment variables
+  const {
+    GITHUB_TOKEN,
+    ADMIN_PASSWORD
+  } = process.env;
+
   if (!GITHUB_TOKEN || !ADMIN_PASSWORD) {
-    return res.status(500).json({ error: "Server configuration missing" });
+    return res.status(500).json({
+      error: "Server configuration missing"
+    });
   }
 
+  // Parse request body
   let body = req.body;
+
   if (typeof body === "string") {
     try {
       body = JSON.parse(body);
     } catch {
-      return res.status(400).json({ error: "Invalid JSON" });
+      return res.status(400).json({
+        error: "Invalid JSON"
+      });
     }
   }
 
-  const password = body?.adminPassword;
-  const supplied = typeof password === "string" ? password : "";
-  const a = Buffer.from(supplied);
-  const b = Buffer.from(ADMIN_PASSWORD);
+  // Verify admin password
+  const suppliedPassword =
+    typeof body?.adminPassword === "string"
+      ? body.adminPassword
+      : "";
+
+  const suppliedBuffer = Buffer.from(suppliedPassword);
+  const actualBuffer = Buffer.from(ADMIN_PASSWORD);
 
   if (
-    a.length !== b.length ||
-    !crypto.timingSafeEqual(a, b)
+    suppliedBuffer.length !== actualBuffer.length ||
+    !crypto.timingSafeEqual(
+      suppliedBuffer,
+      actualBuffer
+    )
   ) {
-    return res.status(401).json({ error: "Incorrect admin password" });
+    return res.status(401).json({
+      error: "Incorrect admin password"
+    });
   }
 
+  // Website data
   const siteData = body?.siteData;
+
   if (
     !siteData ||
     typeof siteData !== "object" ||
+    Array.isArray(siteData) ||
     !Array.isArray(siteData.matches) ||
     !Array.isArray(siteData.fixtures) ||
     !Array.isArray(siteData.results)
   ) {
-    return res.status(400).json({ error: "Invalid website data" });
+    return res.status(400).json({
+      error: "Invalid website data"
+    });
   }
 
   try {
@@ -61,19 +97,28 @@ module.exports = async function handler(req, res) {
       "Content-Type": "application/json"
     };
 
-    const current = await fetch(apiUrl, { headers });
+    // Get existing file information
+    const current = await fetch(apiUrl, {
+      headers
+    });
 
     if (!current.ok) {
-      throw new Error("Could not read website data from GitHub");
+      const errorData = await current.json().catch(() => ({}));
+
+      throw new Error(
+        errorData.message ||
+        "Could not read website data from GitHub"
+      );
     }
 
     const file = await current.json();
 
+    // Publish updated website data
     const updated = await fetch(apiUrl, {
       method: "PUT",
       headers,
       body: JSON.stringify({
-        message: "Update sports website content",
+        message: "Update SPORTSOFFICIAL007 website content",
         content: Buffer.from(
           JSON.stringify(siteData, null, 2)
         ).toString("base64"),
@@ -85,14 +130,19 @@ module.exports = async function handler(req, res) {
     const result = await updated.json();
 
     if (!updated.ok) {
-      throw new Error(result.message || "GitHub update failed");
+      throw new Error(
+        result.message || "GitHub update failed"
+      );
     }
 
     return res.status(200).json({
       success: true,
       message: "Website content published successfully"
     });
+
   } catch (error) {
+    console.error("Publish error:", error);
+
     return res.status(500).json({
       error: error.message || "Publishing failed"
     });
